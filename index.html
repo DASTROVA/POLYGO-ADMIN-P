@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#238653">
+  <title>POLYGO Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header><b>POLYGO <span>ADMIN</span></b><button id="logout" type="button" hidden>Chiqish</button></header>
+<main>
+  <section id="login" class="panel">
+    <div class="brand-mark">P</div>
+    <h1>Admin panel</h1>
+    <p>Admin hisobingizning Gmail manzili va paroli bilan kiring.</p>
+    <form id="login-form" class="login-form">
+      <label>Email manzil<input id="login-email" type="email" autocomplete="username" placeholder="admin@gmail.com" required></label>
+      <label>Parol<input id="login-password" type="password" autocomplete="current-password" placeholder="Parolingiz" required></label>
+      <button id="login-submit" type="submit">Admin panelga kirish</button>
+    </form>
+    <small class="hint">Bu yerga Gmail akkauntingiz paroli emas, Firebase’da yaratilgan admin hisob paroli kiritiladi.</small>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+  <section id="dash" hidden>
+    <div class="welcome"><div><small>BOSHQARUV MARKAZI</small><h1>POLYGO Admin</h1><p id="who"></p></div><div class="admin-mark">P</div></div>
+    <nav class="tabs" aria-label="Admin bo‘limlari">
+      <button type="button" data-tab="content" class="active">Kontent va testlar</button>
+      <button type="button" data-tab="users">Foydalanuvchilar</button>
+    </nav>
+    <section id="content-tab" class="panel">
+      <h2>Kontent qo‘shish / tahrirlash</h2>
+      <p>Yangi material kiriting yoki pastdagi ro‘yxatdan mavjud materialni tahrirlash uchun tanlang.</p>
+      <form id="form">
+        <div class="form-grid">
+          <label>Bo‘lim<select id="collection"><option value="lessons">Darslar</option><option value="vocabulary">Lug‘at</option><option value="reading">O‘qish</option><option value="grammar">Grammatika</option><option value="listening">Tinglash</option><option value="grammarPlans">Grammatika rejalari</option><option value="grammarQuestions">Test savollari</option></select></label>
+          <label>Til<select id="language"><option value="en">Ingliz tili</option><option value="ru">Rus tili</option><option value="es">Ispan tili</option><option value="de">Nemis tili</option><option value="fr">Fransuz tili</option><option value="ja">Yapon tili</option></select></label>
+          <label>Hujjat ID <input id="id" placeholder="Yangi material uchun bo‘sh qoldiring"></label>
+          <label>Daraja <input id="level" value="A1"></label>
+          <label>Sarlavha / so‘z <input id="title" required placeholder="Masalan: Hello"></label>
+          <label>Tarjima <input id="translation" placeholder="Salom"></label>
+          <label>Mavzu / kategoriya <input id="topic" placeholder="Kundalik hayot"></label>
+          <label>Misol <input id="example"></label>
+          <label>Misol tarjimasi <input id="exampleTranslation"></label>
+        </div>
+        <label>Matn / izoh <textarea id="body" rows="5"></textarea></label>
+        <label>Test savollari (JSON, ixtiyoriy) <textarea id="questions" rows="5" placeholder='[["Savol?","A","B","C",0]]'></textarea></label>
+        <small class="hint">Test formati: [savol, javob A, javob B, javob C, to‘g‘ri javob indeksi]. Indeks 0 dan boshlanadi.</small>
+        <label>Nashr holati<select id="status"><option value="draft">Qoralama</option><option value="published">Nashr qilish</option></select></label>
+        <div class="actions"><button type="submit">Saqlash</button><button type="button" id="delete" class="danger">O‘chirish</button><button type="button" id="clear" class="secondary">Tozalash</button></div>
+        <p id="result" role="status" aria-live="polite"></p>
+      </form>
+      <hr>
+      <h2>Mavjud materiallar</h2>
+      <div class="list-tools"><select id="list-collection"><option value="vocabulary">Lug‘at</option><option value="reading">O‘qish</option><option value="lessons">Darslar</option><option value="grammar">Grammatika</option><option value="listening">Tinglash</option><option value="grammarQuestions">Testlar</option></select><button type="button" id="refresh">Ro‘yxatni yangilash</button></div>
+      <div id="content-list" aria-live="polite"></div>
+    </section>
+    <section id="users-tab" class="panel" hidden>
+      <h2>Foydalanuvchilar</h2>
+      <p>Firebase Authentication’da ro‘yxatdan o‘tgan hisoblar ko‘rsatiladi. Bu ro‘yxat faqat admin uchun ochiq.</p>
+      <button type="button" id="load-users">Foydalanuvchilarni yuklash</button>
+      <p id="users-status" role="status" aria-live="polite"></p>
+      <div id="users-list"></div>
+    </section>
+  </section>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
